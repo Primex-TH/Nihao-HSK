@@ -6,12 +6,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HSK1-6 Ultimate Learning System</title>
-  <link rel="apple-touch-icon" href="logo.png?v=3">
-  <link rel="icon" type="image/png" href="logo.png?v=3">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Nihao HSK">
-  <meta name="theme-color" content="#2b2d42">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+SC:wght@500;700&display=swap">
   <style>
     :root {
@@ -1814,6 +1808,279 @@ nav#navTabs::after{display:none!important}
   /* เปลี่ยนหน้าแล้วเลื่อนกลับบนสุดในกรอบเนื้อหา */
   const _st = window.switchTab; window.switchTab = function (id, btn) { _st(id, btn); sc.scrollTop = 0; };
   window.addEventListener('scroll', () => { if (window.scrollY) window.scrollTo(0, 0); }, { passive: true });
+})();
+</script>
+<!-- ===== เพิ่มใหม่: หน้าแนะนำแอป 5 คำถาม + แอนิเมชันเปลี่ยนหน้า ===== -->
+<style id="theme13">
+/* ---------- แอนิเมชันเปลี่ยนหน้า ---------- */
+.section.tab-in-r{animation:tabInR .34s cubic-bezier(.2,.8,.2,1) both}
+.section.tab-in-l{animation:tabInL .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tabInR{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+@keyframes tabInL{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
+nav#navTabs .nav-pill{position:absolute;left:0;top:0;width:0;height:0;z-index:0;border-radius:22px;pointer-events:none;
+  background:linear-gradient(180deg,var(--pri2),var(--pri-d));
+  box-shadow:0 8px 16px var(--sh),inset 0 1px 0 rgba(255,255,255,.45),0 0 18px rgba(139,107,255,.45);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1)}
+nav#navTabs button{position:relative;z-index:1;transition:color .25s ease,transform .15s ease}
+nav#navTabs button:active{transform:scale(.94)}
+nav#navTabs .i3{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+nav#navTabs.has-pill button.active{background:transparent!important;box-shadow:none!important}
+
+/* ---------- หน้าแนะนำแอป ---------- */
+#intro{position:fixed;inset:0;z-index:999;display:flex;padding:20px;overflow-y:auto;
+  background-color:var(--bg0);background-image:var(--bgrad);opacity:0;transition:opacity .35s ease}
+#intro.show{opacity:1}
+#intro .ib{margin:auto;width:min(440px,100%);box-sizing:border-box;color:var(--ink);
+  background:linear-gradient(145deg,var(--glass2),var(--glass));border:1px solid var(--edge);border-radius:28px;
+  padding:22px 22px 20px;box-shadow:0 18px 40px var(--sh),inset 0 1px 0 rgba(255,255,255,.4)}
+.ib-top{display:flex;align-items:center;margin-bottom:20px;min-height:28px}
+.ib-back{border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;padding:4px 2px;cursor:pointer;visibility:hidden}
+.ib-bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 12px}
+.ib-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pri2),var(--pri));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.ib-n{font-size:.8rem;color:var(--muted);min-width:30px;text-align:right}
+.ib-step{animation:ibIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ibIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.ib-logo{font-size:3rem;line-height:1.1;color:var(--acc);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;margin-bottom:6px}
+.ib-q{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:2px 0 6px}
+.ib-sub{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0 0 16px}
+.ib-opts{display:grid;gap:10px}
+.ib-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:var(--ink);
+  border:1px solid var(--edge);background:var(--field);border-radius:16px;padding:12px 14px;font:inherit;font-size:.95rem;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.ib-opt .e{font-size:1.35rem;width:30px;text-align:center;flex:none}
+.ib-opt b{font-weight:600;display:block}
+.ib-opt small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.ib-opt.on{box-shadow:0 0 0 2px var(--pri) inset,0 6px 14px var(--sh)}
+.ib-opt:active{transform:scale(.98)}
+#intro input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;margin:0}
+.ib-go{width:100%;margin-top:18px;border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,var(--pri2),var(--pri-d));box-shadow:0 8px 16px var(--sh),inset 0 1px 0 rgba(255,255,255,.45)}
+.ib-skip{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.ib-lang{margin:4px 0 0}
+.ib-sum{display:grid;gap:8px}
+.ib-sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line);font-size:.92rem}
+.ib-sum span{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){
+  .section.tab-in-r,.section.tab-in-l,.ib-step{animation:none}
+  nav#navTabs .nav-pill,.ib-bar i,#intro{transition:none}
+}
+</style>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const en = () => root.lang === 'en';
+  const t = a => en() ? a[1] : a[0];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ORDER = ['dashboardTab', 'srsTab', 'shadowingTab', 'aiTutorTab', 'examTab'];
+
+  /* ================= 1) แอนิเมชันเปลี่ยนหน้า ================= */
+  const nav = $('navTabs');
+  const pill = document.createElement('span');
+  pill.className = 'nav-pill';
+  nav.insertBefore(pill, nav.firstChild);
+  nav.classList.add('has-pill');
+
+  function movePill(instant) {
+    const b = nav.querySelector('.nav-btn.active');
+    if (!b || !b.offsetWidth) return;
+    if (instant) pill.style.transition = 'none';
+    pill.style.width = b.offsetWidth + 'px';
+    pill.style.height = b.offsetHeight + 'px';
+    pill.style.top = b.offsetTop + 'px';
+    pill.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+    if (instant) { void pill.offsetWidth; pill.style.transition = ''; }
+  }
+  movePill(true);
+  if (window.ResizeObserver) new ResizeObserver(() => movePill(true)).observe(nav);
+  window.addEventListener('load', () => movePill(true));
+
+  const _sw = window.switchTab;
+  window.switchTab = function (id, btn) {
+    const cur = document.querySelector('.section.active');
+    const from = cur ? ORDER.indexOf(cur.id) : 0, to = ORDER.indexOf(id);
+    _sw(id, btn);
+    movePill();
+    if (from === to) return;
+    const el = $(id);
+    el.classList.remove('tab-in-r', 'tab-in-l');
+    void el.offsetWidth;
+    el.classList.add(to > from ? 'tab-in-r' : 'tab-in-l');
+  };
+
+  /* ================= 2) หน้าแนะนำแอป (5 คำถาม) ================= */
+  const LEVELS = [1, 1, 2, 3, 4];
+  const MIN = [5, 10, 20, 30];
+  const FOCUS_TAB = ['srsTab', 'shadowingTab', 'aiTutorTab', 'examTab'];
+  const Q = [
+    { k: 'name', text: 1, q: ['คุณชื่ออะไร?', 'What should we call you?'],
+      s: ['เราจะใช้ชื่อนี้ทักทายคุณในแอป', 'We will use it to greet you in the app'],
+      ph: ['พิมพ์ชื่อของคุณ', 'Your name'] },
+    { k: 'level', q: ['ตอนนี้ภาษาจีนของคุณอยู่ระดับไหน?', 'How is your Chinese right now?'],
+      s: ['แอปจะเริ่มบทเรียนให้ที่ระดับนี้', 'The app will start you at this level'], o: [
+      ['🌱', 'เพิ่งเริ่มต้น', 'Complete beginner', 'ยังไม่รู้คำศัพท์จีนเลย', "I don't know any Chinese yet"],
+      ['👋', 'รู้พื้นฐานนิดหน่อย', 'I know a little', 'ทักทาย นับเลข แนะนำตัวได้', 'Greetings, numbers, introductions'],
+      ['📗', 'ระดับ HSK 2', 'HSK 2 level', 'คุยเรื่องง่ายๆ ในชีวิตประจำวันได้', 'Simple everyday conversations'],
+      ['📘', 'ระดับ HSK 3', 'HSK 3 level', 'สื่อสารเรื่องทั่วไปได้พอสมควร', 'Fairly comfortable with daily topics'],
+      ['🏆', 'HSK 4 ขึ้นไป', 'HSK 4 and above', 'อ่านและพูดเรื่องที่ซับซ้อนขึ้นได้', 'Can handle more complex topics']] },
+    { k: 'goal', q: ['คุณเรียนภาษาจีนเพื่ออะไร?', 'Why are you learning Chinese?'],
+      s: ['เลือกข้อที่ตรงกับคุณที่สุด', 'Pick the closest one'], o: [
+      ['🎓', 'สอบ HSK', 'Pass the HSK', 'ใช้เรียนต่อหรือสมัครงาน', 'For study or job applications'],
+      ['💼', 'ใช้ในการทำงาน', 'For work', 'คุยกับลูกค้า เพื่อนร่วมงาน คู่ค้า', 'Clients, colleagues, partners'],
+      ['✈️', 'ไปเที่ยวจีน', 'Travel', 'สั่งอาหาร ถามทาง ช้อปปิ้ง', 'Ordering food, directions, shopping'],
+      ['🎬', 'งานอดิเรก', 'Just for fun', 'ดูซีรีส์ ฟังเพลง รู้จักวัฒนธรรม', 'Dramas, music, culture']] },
+    { k: 'time', q: ['ต่อวันอยากเรียนนานแค่ไหน?', 'How much time per day?'],
+      s: ['เรียนน้อยแต่สม่ำเสมอ ได้ผลกว่าหักโหม', 'Small and steady beats cramming'], o: [
+      ['☕', '5 นาที', '5 minutes', 'สบายๆ ทุกวัน', 'Casual'],
+      ['📖', '10 นาที', '10 minutes', 'กำลังดี', 'Regular'],
+      ['🔥', '20 นาที', '20 minutes', 'จริงจัง', 'Serious'],
+      ['🚀', '30 นาทีขึ้นไป', '30+ minutes', 'เข้มข้น', 'Intense']] },
+    { k: 'focus', q: ['อยากเริ่มฝึกทักษะไหนก่อน?', 'What do you want to practice first?'],
+      s: ['ตอบเสร็จแล้วเราจะพาไปหน้านั้นทันที', "We'll take you there right after"], o: [
+      ['🃏', 'คำศัพท์', 'Vocabulary', 'การ์ดทบทวนแบบ SRS', 'SRS flashcards'],
+      ['🎙️', 'การพูด', 'Speaking', 'ฟังและพูดตามเสียงต้นแบบ', 'Listen and repeat'],
+      ['✍️', 'ไวยากรณ์', 'Grammar', 'แบบฝึกและตรวจประโยค', 'Exercises and sentence check'],
+      ['📝', 'เตรียมสอบ', 'Exam prep', 'ข้อสอบวัดระดับ HSK', 'HSK level tests']] }
+  ];
+
+  let step = 0, ans = {}, busy = false, ov = null;
+  const optLabel = (k, i) => { const o = Q.find(x => x.k === k).o[i]; return en() ? o[2] : o[1]; };
+  const startLevel = () => Math.max(app.hskLevel || 1, LEVELS[ans.level == null ? 0 : ans.level]);
+
+  function render() {
+    const n = Q.length;
+    $('ibBar').style.width = (step / (n + 1) * 100) + '%';
+    $('ibBack').textContent = '‹ ' + t(['ย้อนกลับ', 'Back']);
+    $('ibBack').style.visibility = step > 0 && step <= n ? 'visible' : 'hidden';
+    $('ibNum').textContent = step >= 1 && step <= n ? step + '/' + n : '';
+    let h = '';
+    if (step === 0) {
+      h = '<div class="ib-logo">字</div>' +
+        '<div class="ib-q">' + t(['ยินดีต้อนรับสู่ Nihao HSK', 'Welcome to Nihao HSK']) + '</div>' +
+        '<p class="ib-sub">' + t(['ตอบคำถามสั้นๆ 5 ข้อ ให้แอปจัดบทเรียนที่เหมาะกับคุณ ใช้เวลาไม่ถึง 1 นาที', 'Answer 5 quick questions so we can tailor your lessons. It takes less than a minute.']) + '</p>' +
+        '<div class="seg ib-lang"><button data-l="th" class="' + (en() ? '' : 'on') + '">ไทย</button><button data-l="en" class="' + (en() ? 'on' : '') + '">English</button></div>' +
+        '<button class="ib-go" data-go="1">' + t(['เริ่มกันเลย', 'Get started']) + '</button>';
+    } else if (step <= n) {
+      const q = Q[step - 1];
+      h = '<div class="ib-q">' + t(q.q) + '</div><p class="ib-sub">' + t(q.s) + '</p>';
+      if (q.text) {
+        h += '<input id="ibName" type="text" maxlength="30" autocomplete="off" placeholder="' + esc(t(q.ph)) + '" value="' + esc(ans.name || '') + '">' +
+          '<button class="ib-go" data-go="1">' + t(['ถัดไป', 'Next']) + '</button>' +
+          '<button class="ib-skip" data-skip="1">' + t(['ข้ามข้อนี้', 'Skip']) + '</button>';
+      } else {
+        h += '<div class="ib-opts">' + q.o.map((o, i) =>
+          '<button class="ib-opt' + (ans[q.k] === i ? ' on' : '') + '" data-i="' + i + '"><span class="e">' + o[0] + '</span><span><b>' +
+          (en() ? o[2] : o[1]) + '</b><small>' + (en() ? o[4] : o[3]) + '</small></span></button>').join('') + '</div>';
+      }
+    } else {
+      const nm = ans.name ? esc(ans.name) : '';
+      const row = (a, b) => '<div><span>' + t(a) + '</span><b>' + b + '</b></div>';
+      h = '<div class="ib-logo">🎉</div>' +
+        '<div class="ib-q">' + (nm ? t(['พร้อมแล้ว ', "You're all set, "]) + nm + '!' : t(['พร้อมแล้ว!', "You're all set!"])) + '</div>' +
+        '<p class="ib-sub">' + t(['นี่คือแผนเริ่มต้นของคุณ เปลี่ยนได้ทุกเมื่อจากเมนู', 'Here is your starting plan. You can redo this anytime from the menu.']) + '</p>' +
+        '<div class="ib-sum">' +
+        row(['ระดับเริ่มต้น', 'Starting level'], 'HSK ' + startLevel()) +
+        row(['เป้าหมาย', 'Goal'], optLabel('goal', ans.goal)) +
+        row(['เวลาต่อวัน', 'Daily time'], optLabel('time', ans.time)) +
+        row(['เริ่มฝึกที่', 'Start with'], optLabel('focus', ans.focus)) +
+        '</div><button class="ib-go" data-go="1">' + t(['เข้าสู่แอป', 'Start learning']) + '</button>';
+    }
+    $('ibBody').innerHTML = '<div class="ib-step">' + h + '</div>';
+    const inp = $('ibName');
+    if (inp && !/iP(hone|ad|od)/.test(navigator.userAgent)) inp.focus();
+  }
+
+  function next() { step++; render(); }
+
+  function finish() {
+    const oldLevel = app.hskLevel;
+    if (ans.name) app.name = ans.name.slice(0, 30);
+    app.hskLevel = startLevel();
+    app.profile = { goal: ans.goal, minutes: MIN[ans.time == null ? 1 : ans.time], focus: ans.focus };
+    app.onboarded = true;
+    saveApp();
+
+    $('userName').value = app.name || '';
+    ['hskSelector', 'shadowLevel', 'libLevel'].forEach(id => { if ($(id)) $(id).value = app.hskLevel; });
+    if (app.hskLevel !== oldLevel) {
+      exam = { q: [], L: 0, s: 0, done: false };
+      $('examBody').innerHTML = ''; $('examPick').innerHTML = ''; $('examTitle').innerText = '';
+    }
+    updateHeader(); loadVocabByLevel(); setShadowLevel();
+    if (window.renderLib) renderLib();
+
+    ov.classList.remove('show');
+    setTimeout(() => {
+      if (ov) ov.remove(); ov = null;
+      const id = FOCUS_TAB[ans.focus == null ? 0 : ans.focus];
+      switchTab(id, document.querySelectorAll('#navTabs .nav-btn')[ORDER.indexOf(id)]);
+    }, 340);
+  }
+
+  function open() {
+    if ($('intro')) return;
+    step = 0; busy = false;
+    ans = { name: app.name || '', level: null, goal: null, time: null, focus: null };
+    ov = document.createElement('div');
+    ov.id = 'intro';
+    ov.className = 'nt';
+    ov.innerHTML = '<div class="ib"><div class="ib-top"><button id="ibBack" class="ib-back"></button>' +
+      '<div class="ib-bar"><i id="ibBar"></i></div><span id="ibNum" class="ib-n"></span></div><div id="ibBody"></div></div>';
+    document.body.appendChild(ov);
+
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || busy) return;
+      if (b.id === 'ibBack') { if (step > 0) { step--; render(); } return; }
+      if (b.dataset.l) { setLang(b.dataset.l); render(); return; }
+      if (b.dataset.i !== undefined) {
+        const q = Q[step - 1];
+        ans[q.k] = +b.dataset.i;
+        b.parentNode.querySelectorAll('.ib-opt').forEach(x => x.classList.toggle('on', x === b));
+        busy = true;
+        setTimeout(() => { busy = false; next(); }, 260);
+        return;
+      }
+      if (b.dataset.skip) { ans.name = ''; next(); return; }
+      if (b.dataset.go) {
+        if ($('ibName')) ans.name = $('ibName').value.trim();
+        if (step === Q.length + 1) { finish(); return; }
+        next();
+      }
+    });
+    ov.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.id === 'ibName') {
+        e.preventDefault();
+        const go = ov.querySelector('.ib-go');
+        if (go) go.click();
+      }
+    });
+
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show')));
+    $('menuPop').classList.remove('open');
+  }
+  window.openIntro = open;
+
+  /* ปุ่มในเมนูสามขีด: เริ่มแนะนำแอปใหม่ */
+  const pop = $('menuPop');
+  const labels = pop.querySelectorAll('.mp-l');
+  const about = labels[labels.length - 1];
+  const lb = document.createElement('div'); lb.className = 'mp-l nt';
+  const sg = document.createElement('div'); sg.className = 'seg';
+  const bt = document.createElement('button'); bt.className = 'nt'; bt.onclick = open;
+  sg.appendChild(bt);
+  pop.insertBefore(lb, about); pop.insertBefore(sg, about);
+  const setMenuText = () => {
+    lb.textContent = t(['แนะนำแอป', 'Intro']);
+    bt.textContent = t(['▶️ เริ่มแนะนำแอปใหม่', '▶️ Replay intro']);
+  };
+  setMenuText();
+  const _sl = window.setLang;
+  window.setLang = function (l) { _sl(l); setMenuText(); };
+
+  /* เปิดอัตโนมัติครั้งแรก (หลังโหลดข้อมูลผู้เรียนแล้ว) */
+  window.addEventListener('load', () => setTimeout(() => { if (!app.onboarded) open(); }, 80));
 })();
 </script>
 </body>
