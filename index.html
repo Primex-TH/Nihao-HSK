@@ -2088,6 +2088,77 @@ nav#navTabs.has-pill button.active{background:transparent!important;box-shadow:n
   /* เปิดอัตโนมัติครั้งแรก (หลังโหลดข้อมูลผู้เรียนแล้ว) */
   window.addEventListener('load', () => setTimeout(() => { if (!app.onboarded) open(); }, 80));
 })();
+</script>  
+<!-- ===== โหลดคำศัพท์ HSK 3 จากไฟล์ภายนอก ===== -->
+<script src="vocab-hsk3.js"></script>
+<script>
+(function () {
+  /* ⬇️ ขั้นที่ 4: แก้ชื่อ HSK3_VOCAB ให้ตรงกับชื่อตัวแปรในไฟล์ vocab-hsk3.js */
+  let SRC; try { SRC = HSK3_VOCAB; } catch (e) {}
+
+  const LEVEL = 3;
+  const MODE = 'replace'; // 'replace' = ใช้ชุดใหม่แทนทั้งหมด | 'merge' = เพิ่มคำใหม่ต่อจากชุดเดิม
+
+  if (!SRC) { console.warn('[HSK3] ไม่พบข้อมูล: ตรวจชื่อตัวแปร หรือไฟล์ไม่ได้อยู่โฟลเดอร์เดียวกัน'); return; }
+
+  /* รองรับข้อมูลหลายรูปแบบ: object / array / ข้อความคั่นด้วย | */
+  const get = (o, ks) => { for (const k of ks) if (o[k] != null && o[k] !== '') return String(o[k]).trim(); return ''; };
+  function norm(x) {
+    if (typeof x === 'string') x = x.trim().split('|');
+    if (Array.isArray(x)) return { h: x[0], p: x[1], m: x[2], exZh: x[3], exPy: x[4], exTh: x[5], mEn: x[6], exEn: x[7] };
+    return {
+      h:    get(x, ['h', 'hanzi', 'word', 'simplified', 'chinese', 'zh', 'character']),
+      p:    get(x, ['p', 'pinyin', 'py']),
+      m:    get(x, ['m', 'meaning', 'th', 'thai', 'meaningTh', 'translation']),
+      exZh: get(x, ['exZh', 'example', 'exampleZh', 'sentence', 'sentenceZh']),
+      exPy: get(x, ['exPy', 'examplePinyin', 'examplePy', 'sentencePinyin']),
+      exTh: get(x, ['exTh', 'exampleTh', 'exampleThai', 'sentenceTh']),
+      mEn:  get(x, ['mEn', 'en', 'english', 'meaningEn']),
+      exEn: get(x, ['exEn', 'exampleEn', 'sentenceEn'])
+    };
+  }
+  let list = typeof SRC === 'string' ? SRC.trim().split('\n') : SRC;
+  if (!Array.isArray(list)) list = Object.entries(list).map(([k, v]) =>
+    v && typeof v === 'object' && !Array.isArray(v) ? Object.assign({ h: k }, v) : v);
+
+  /* รวมกับข้อมูลเดิม: ถ้าไฟล์ใหม่ไม่มีคำแปลอังกฤษหรือประโยคตัวอย่าง จะใช้ของเดิม */
+  const old = {}; vocab[LEVEL].forEach(w => { old[w.h] = w; });
+  const seen = new Set(), fresh = [];
+  list.map(norm).forEach(w => {
+    w.h = (w.h || '').trim();
+    if (!w.h || seen.has(w.h)) return; seen.add(w.h);
+    const o = old[w.h] || {}, oM = o._th ? o._th.m : o.m, oEx = o._th ? o._th.t : o.exTh;
+    const useNewEx = !!w.exZh;
+    fresh.push({
+      h: w.h, p: w.p || o.p || '', m: w.m || oM || '',
+      exZh: useNewEx ? w.exZh : (o.exZh || ''),
+      exPy: useNewEx ? (w.exPy || '') : (o.exPy || ''),
+      exTh: useNewEx ? (w.exTh || '') : (oEx || ''),
+      mEn: w.mEn || o.mEn,
+      exEn: useNewEx ? (w.exEn || (w.exZh === o.exZh ? o.exEn : undefined)) : o.exEn,
+      lv: LEVEL
+    });
+  });
+
+  let final = fresh;
+  if (MODE === 'merge') {
+    const byH = {}; fresh.forEach(w => { byH[w.h] = w; });
+    final = vocab[LEVEL].map(o => byH[o.h] || o).concat(fresh.filter(w => !old[w.h]));
+  }
+  vocab[LEVEL].splice(0, vocab[LEVEL].length, ...final);
+
+  /* ล้างคำที่ไม่มีในชุดใหม่ออกจาก "คำที่จำได้" กันเปอร์เซ็นต์เกิน 100% */
+  const has = new Set(final.map(w => w.h));
+  if (app.learned && app.learned[LEVEL]) app.learned[LEVEL] = app.learned[LEVEL].filter(h => has.has(h));
+  saveApp();
+
+  /* รีเฟรชทุกหน้า */
+  setLang(document.documentElement.lang || 'th');
+  updateHeader(); loadVocabByLevel(); if (window.renderLib) renderLib();
+
+  let total = 0; for (const L in vocab) total += vocab[L].length;
+  console.log('[HSK3] โหลดแล้ว ' + final.length + ' คำ · ทั้งแอปรวม ' + total + ' คำ');
+})();
 </script>
 </body>
 </html>
