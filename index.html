@@ -7,12 +7,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HSK1-6 Ultimate Learning System</title>
-  <link rel="apple-touch-icon" href="logo.png?v=3">
-  <link rel="icon" type="image/png" href="logo.png?v=3">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Nihao HSK">
-  <meta name="theme-color" content="#2b2d42">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+SC:wght@500;700&display=swap">
   <style>
     :root {
@@ -1855,6 +1849,245 @@ nav#navTabs.has-pill button.active{background:transparent!important;box-shadow:n
   window.handleSrsRating = function (r) { const c = queue[0]; _h(r); if (c) { hist.push(c); if (hist.length > 40) hist.shift(); } };
   window.srsNext = function () { if (queue.length < 2) return; hist.push(queue[0]); if (hist.length > 40) hist.shift(); queue.push(queue.shift()); showCard(); };
   window.srsPrev = function () { if (!hist.length) return; const w = hist.pop(), i = queue.indexOf(w); if (i > -1) queue.splice(i, 1); queue.unshift(w); showCard(); };
+})();
+</script>
+<style id="theme-warm-light">
+/* ===== โหมดสว่าง: โทนอุ่นส้มโคราล ไล่สีเบลอ (โหมดมืดไม่ถูกแตะ) ===== */
+html[data-theme=light]{
+  --ink:#14161c;--muted:#6a7380;
+  --pri:#ff6f4a;--pri2:#ff9a7a;--pri-d:#f0522b;--acc:#d9441a;
+  --glass:rgba(236,244,247,.72);--glass2:rgba(246,250,252,.92);
+  --edge:rgba(255,255,255,.85);--line:rgba(20,22,28,.09);
+  --sh:rgba(150,70,40,.20);--inner:rgba(255,255,255,.6);--field:rgba(255,255,255,.95);
+  --menu:#f7fbfc;--optbg:#fff;
+  --bg0:#dfe8ec;
+  --bgrad:
+    radial-gradient(75% 38% at 50% -6%,rgba(255,112,72,.85) 0%,transparent 72%),
+    radial-gradient(60% 45% at -8% 42%,rgba(255,106,69,.65) 0%,transparent 70%),
+    radial-gradient(55% 40% at 108% 88%,rgba(255,132,96,.55) 0%,transparent 70%),
+    linear-gradient(180deg,#e6eef1 0%,#dbe5ea 100%);
+}
+html[data-theme=light] body::before{background:none}
+
+/* ส่วนหัว: ส้มไล่ลงเป็นฟ้าขาว ตัวหนังสือดำ */
+html[data-theme=light] header.hero{
+  background:linear-gradient(180deg,rgba(255,118,78,.95) 0%,rgba(255,152,122,.62) 58%,rgba(240,247,249,.78) 100%)!important;
+  border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 14px 30px -16px rgba(240,82,43,.55)!important;min-height:0}
+html[data-theme=light] header.hero .mist,
+html[data-theme=light] header.hero .art{display:none!important}
+html[data-theme=light] header.hero .logo{color:#14161c!important}
+html[data-theme=light] header.hero .sub{color:#4a2a20!important}
+html[data-theme=light] .hchips{max-width:100%}
+html[data-theme=light] .hchips span{background:rgba(255,255,255,.85);color:#14161c;box-shadow:none;border:1px solid rgba(255,255,255,.9)}
+html[data-theme=light] .menu-btn{background:#fff;border:0;box-shadow:0 6px 14px -6px rgba(150,70,40,.4)}
+html[data-theme=light] .menu-btn span{background:#14161c}
+html[data-theme=light] .menu-pop{background:#f7fbfc!important;border:1px solid #fff!important;box-shadow:0 20px 40px -14px rgba(150,70,40,.4)!important}
+
+/* การ์ดทั่วไป: ฟ้าขาวโปร่ง มุมโค้งใหญ่ ไม่มีขอบหนา */
+html[data-theme=light] .section,
+html[data-theme=light] .card2,
+html[data-theme=light] .stat,
+html[data-theme=light] .chip,
+html[data-theme=light] .mk{
+  background:var(--glass)!important;border:1px solid var(--edge)!important;
+  box-shadow:0 12px 28px -16px rgba(120,60,40,.35)!important;border-radius:26px}
+html[data-theme=light] #dashboardTab.section{background:none!important;border:0!important;box-shadow:none!important}
+html[data-theme=light] .card-box{border-radius:28px!important;border:1px solid var(--edge)!important;padding:28px 20px}
+html[data-theme=light] .example-box{border-radius:18px!important}
+
+/* การ์ดความก้าวหน้า: ส้มไล่สี ตัวหนังสือดำเหมือนแถบอัดเสียงในรูป */
+html[data-theme=light] .hero-card{
+  background:linear-gradient(135deg,#ff6a45 0%,#ff8a66 55%,#ffa88c 100%)!important;
+  color:#14161c;border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 24px 44px -18px rgba(240,82,43,.75)!important}
+html[data-theme=light] .hero-card::before{left:0;top:0;width:100%;height:100%;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.5),transparent 58%)!important}
+html[data-theme=light] .hero-card .hc-info h2{color:#14161c}
+html[data-theme=light] .hero-card .rt{stroke:rgba(20,22,28,.16)}
+html[data-theme=light] .hero-card .rf{stroke:#14161c}
+html[data-theme=light] .hero-card .progress-bar{background:rgba(255,255,255,.45)}
+html[data-theme=light] .hero-card .progress-fill{background:#14161c!important}
+
+/* ปุ่ม: แคปซูล ส้มไล่สี ตัวอักษรดำ / ปุ่มรองเป็นสีเกือบดำ */
+html[data-theme=light] .pbtn,
+html[data-theme=light] .btn{
+  background:linear-gradient(135deg,#ff9a7a,#ff6a45)!important;color:#14161c!important;border:0!important;
+  border-radius:999px!important;font-weight:600;box-shadow:0 12px 22px -12px rgba(240,82,43,.85)!important}
+html[data-theme=light] .btn.btn-secondary{background:#15171d!important;color:#fff!important;box-shadow:0 10px 20px -12px rgba(0,0,0,.6)!important}
+html[data-theme=light] .btn.btn-success{background:linear-gradient(180deg,#5fe3b9,#17806a)!important;color:#fff!important}
+html[data-theme=light] .pbtn.ghost{background:rgba(255,255,255,.8)!important;color:#d9441a!important;border:1.5px solid #ff6f4a!important;box-shadow:none!important}
+html[data-theme=light] .chipbtn,
+html[data-theme=light] .seg button{border-radius:999px;background:rgba(255,255,255,.85);color:#14161c;border:1px solid rgba(20,22,28,.08);box-shadow:none}
+html[data-theme=light] .chipbtn.on,
+html[data-theme=light] .seg button.on,
+html[data-theme=light] .chip.cur{background:linear-gradient(135deg,#ff9a7a,#ff6a45)!important;color:#14161c!important;border-color:transparent!important}
+html[data-theme=light] .chip.cur small{color:rgba(20,22,28,.65)}
+html[data-theme=light] .verbadge{background:#15171d;color:#fff;box-shadow:none}
+
+/* ช่องกรอก / ค้นหาเป็นแคปซูลขาว */
+html[data-theme=light] textarea,
+html[data-theme=light] input[type=text],
+html[data-theme=light] input[type=password],
+html[data-theme=light] select,
+html[data-theme=light] .card2 input{background:#fff!important;border:1px solid rgba(20,22,28,.08)!important;border-radius:18px!important;box-shadow:none!important}
+html[data-theme=light] .libq{border-radius:999px!important;background:#fff!important;border:0!important;padding:14px 20px!important;box-shadow:0 8px 20px -14px rgba(120,60,40,.45)!important}
+html[data-theme=light] .opt{border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(20,22,28,.08);box-shadow:none}
+html[data-theme=light] .tok{border-radius:999px;box-shadow:none;background:#fff}
+html[data-theme=light] .tok.in{background:linear-gradient(135deg,#ff9a7a,#ff6a45);color:#14161c}
+
+/* เมนูล่าง: แผงเกือบดำ ปุ่มที่เลือกมีวงส้มล้อมเหมือนในรูป */
+html[data-theme=light] nav#navTabs{
+  background:#15171d!important;border:0!important;border-radius:26px 26px 0 0!important;
+  box-shadow:0 -14px 32px -12px rgba(120,50,30,.4)!important}
+html[data-theme=light] nav#navTabs button{color:#9aa1ad}
+html[data-theme=light] nav#navTabs button.active{color:#ff8a66}
+html[data-theme=light] nav#navTabs .nav-pill{
+  background:rgba(255,122,82,.12)!important;border:1.5px solid #ff7a52;border-radius:22px;box-sizing:border-box;box-shadow:none!important}
+
+/* หน้าแนะนำแอป */
+html[data-theme=light] #intro .ib{background:rgba(246,250,252,.9);border:1px solid #fff;border-radius:30px}
+html[data-theme=light] .ib-go{background:linear-gradient(135deg,#ff9a7a,#ff6a45)!important;color:#14161c!important;border-radius:999px;box-shadow:0 12px 22px -12px rgba(240,82,43,.85)}
+html[data-theme=light] .ib-opt{border-radius:18px;background:#fff}
+</style>
+<style id="theme-warm-dark">
+/* ===== โหมดมืด: ม่วงเข้ม + ส้มโคราล สไตล์เดียวกับโหมดสว่าง ===== */
+html[data-theme=dark]{
+  --ink:#f7f2ff;--muted:#bdb2e3;
+  --pri:#ff7a52;--pri2:#ffa088;--pri-d:#f0583a;--acc:#ffa183;
+  --glass:rgba(58,40,112,.58);--glass2:rgba(74,54,138,.72);
+  --edge:rgba(255,255,255,.13);--line:rgba(255,255,255,.12);
+  --sh:rgba(8,2,30,.6);--inner:rgba(255,255,255,.06);--field:rgba(255,255,255,.09);
+  --menu:#1f1442;--optbg:#2a1c58;
+  --bg0:#160d33;
+  --bgrad:
+    radial-gradient(75% 38% at 50% -8%,rgba(255,112,72,.60) 0%,transparent 72%),
+    radial-gradient(62% 46% at -10% 46%,rgba(150,98,255,.55) 0%,transparent 70%),
+    radial-gradient(56% 42% at 110% 88%,rgba(255,118,84,.42) 0%,transparent 70%),
+    linear-gradient(180deg,#22134f 0%,#150c32 100%);
+}
+html[data-theme=dark] body::before{background:none}
+
+/* ส่วนหัว: ส้มไล่ลงเป็นม่วง */
+html[data-theme=dark] header.hero{
+  background:linear-gradient(180deg,rgba(255,118,78,.96) 0%,rgba(255,128,92,.72) 52%,rgba(92,58,170,.78) 100%)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 16px 34px -16px rgba(255,100,60,.55)!important;min-height:0}
+html[data-theme=dark] header.hero .mist,
+html[data-theme=dark] header.hero .art{display:none!important}
+html[data-theme=dark] header.hero .logo,
+html[data-theme=dark] header.hero .app{color:#1a0f33!important}
+html[data-theme=dark] header.hero .sub{color:#3a1a10!important}
+html[data-theme=dark] .hchips{max-width:100%}
+html[data-theme=dark] .hchips span{background:rgba(32,20,70,.72);color:#f7f2ff;box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+html[data-theme=dark] .menu-btn{background:#1f1442;border:0;box-shadow:0 6px 14px -6px rgba(10,0,40,.7)}
+html[data-theme=dark] .menu-btn span{background:#fff}
+html[data-theme=dark] .menu-pop{background:#231750!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 24px 60px -12px rgba(8,0,30,.85)!important}
+
+/* การ์ดทั่วไป: กระจกม่วงโปร่ง */
+html[data-theme=dark] .section,
+html[data-theme=dark] .card2,
+html[data-theme=dark] .stat,
+html[data-theme=dark] .chip,
+html[data-theme=dark] .mk{
+  background:var(--glass)!important;border:1px solid var(--edge)!important;
+  box-shadow:0 14px 30px -16px rgba(8,0,30,.7)!important;border-radius:26px}
+html[data-theme=dark] #dashboardTab.section{background:none!important;border:0!important;box-shadow:none!important}
+html[data-theme=dark] .card-box{border-radius:28px!important;border:1px solid var(--edge)!important;padding:28px 20px}
+html[data-theme=dark] .example-box{border-radius:18px!important}
+html[data-theme=dark] #vocabHanzi,
+html[data-theme=dark] .hanzi{text-shadow:0 0 26px rgba(255,122,82,.5)}
+
+/* การ์ดความก้าวหน้า: ส้มไล่ไปม่วงอมชมพู เหมือนพระอาทิตย์ตก */
+html[data-theme=dark] .hero-card{
+  background:linear-gradient(135deg,#ff6a45 0%,#ff8660 48%,#d96fb0 100%)!important;
+  color:#1a0f33;border:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:0 26px 48px -18px rgba(255,100,60,.55)!important}
+html[data-theme=dark] .hero-card::before{left:0;top:0;width:100%;height:100%;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.45),transparent 58%)!important}
+html[data-theme=dark] .hero-card .hc-info h2{color:#1a0f33}
+html[data-theme=dark] .hero-card .rt{stroke:rgba(26,15,51,.18)}
+html[data-theme=dark] .hero-card .rf{stroke:#1a0f33}
+html[data-theme=dark] .hero-card .progress-bar{background:rgba(255,255,255,.4)}
+html[data-theme=dark] .hero-card .progress-fill{background:#1a0f33!important}
+
+/* ปุ่ม */
+html[data-theme=dark] .pbtn,
+html[data-theme=dark] .btn{
+  background:linear-gradient(135deg,#ffa088,#ff6a45)!important;color:#1a0f33!important;border:0!important;
+  border-radius:999px!important;font-weight:600;box-shadow:0 12px 24px -12px rgba(255,100,60,.9)!important}
+html[data-theme=dark] .btn.btn-secondary{background:rgba(255,255,255,.12)!important;color:#f7f2ff!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important}
+html[data-theme=dark] .btn.btn-success{background:linear-gradient(180deg,#5fe3b9,#17806a)!important;color:#fff!important}
+html[data-theme=dark] .pbtn.ghost{background:transparent!important;color:#ffa183!important;border:1.5px solid #ff7a52!important;box-shadow:none!important}
+html[data-theme=dark] .chipbtn,
+html[data-theme=dark] .seg button{border-radius:999px;background:rgba(255,255,255,.09);color:#f7f2ff;border:1px solid rgba(255,255,255,.14);box-shadow:none}
+html[data-theme=dark] .chipbtn.on,
+html[data-theme=dark] .seg button.on,
+html[data-theme=dark] .chip.cur{background:linear-gradient(135deg,#ffa088,#ff6a45)!important;color:#1a0f33!important;border-color:transparent!important}
+html[data-theme=dark] .chip.cur small{color:rgba(26,15,51,.65)}
+html[data-theme=dark] .verbadge{background:linear-gradient(135deg,#ffa088,#ff6a45);color:#1a0f33;box-shadow:none}
+
+/* ช่องกรอก */
+html[data-theme=dark] textarea,
+html[data-theme=dark] input[type=text],
+html[data-theme=dark] input[type=password],
+html[data-theme=dark] select,
+html[data-theme=dark] .card2 input{background:rgba(255,255,255,.09)!important;color:#f7f2ff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;box-shadow:none!important}
+html[data-theme=dark] .libq{border-radius:999px!important;padding:14px 20px!important;background:rgba(255,255,255,.10)!important}
+html[data-theme=dark] .opt{border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+html[data-theme=dark] .tok{border-radius:999px;box-shadow:none;background:rgba(255,255,255,.10)}
+html[data-theme=dark] .tok.in{background:linear-gradient(135deg,#ffa088,#ff6a45);color:#1a0f33}
+
+/* เมนูล่าง: ม่วงเข้ม ปุ่มที่เลือกมีวงส้มล้อม */
+html[data-theme=dark] nav#navTabs{
+  background:#1b1038!important;border:0!important;border-top:1px solid rgba(255,255,255,.10)!important;
+  border-radius:26px 26px 0 0!important;box-shadow:0 -14px 32px -12px rgba(8,0,30,.7)!important}
+html[data-theme=dark] nav#navTabs button{color:#a99bd6}
+html[data-theme=dark] nav#navTabs button.active{color:#ffa183}
+html[data-theme=dark] nav#navTabs .nav-pill{
+  background:rgba(255,122,82,.16)!important;border:1.5px solid #ff7a52;border-radius:22px;box-sizing:border-box;box-shadow:none!important}
+
+/* หน้าแนะนำแอป */
+html[data-theme=dark] #intro .ib{background:rgba(44,28,96,.92);border:1px solid rgba(255,255,255,.14);border-radius:30px}
+html[data-theme=dark] .ib-go{background:linear-gradient(135deg,#ffa088,#ff6a45)!important;color:#1a0f33!important;border-radius:999px;box-shadow:0 12px 24px -12px rgba(255,100,60,.9)}
+html[data-theme=dark] .ib-opt{border-radius:18px;background:rgba(255,255,255,.07)}
+html[data-theme=dark] .ib-opt.on{box-shadow:0 0 0 2px #ff7a52 inset}
+</style>
+<style id="theme-menu-center">
+#menuPop{
+  position:fixed;top:50%;left:50%;right:auto;bottom:auto;z-index:1000;
+  width:min(340px,calc(100vw - 40px));max-height:calc(100dvh - 48px);overflow-y:auto;
+  border-radius:28px;padding:18px 18px 16px;
+  transform:translate(-50%,-46%) scale(.92);opacity:0;visibility:hidden;
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.15),visibility .22s}
+#menuPop.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+#menuPop::-webkit-scrollbar{width:0;height:0}
+#menuPop .mp-t{font-size:1.35rem;margin-bottom:6px}
+
+#menuBack{
+  position:fixed;inset:0;z-index:998;
+  background:rgba(25,12,50,.30);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+#menuBack.on{opacity:1;visibility:visible}
+html[data-theme=light] #menuBack{background:rgba(255,236,228,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  #menuPop,#menuBack{transition:none}
+}
+</style>
+
+<script>
+/* ย้ายเมนูออกมาไว้ที่ body เพื่อให้ลอยเหนือทุกอย่าง + สร้างพื้นหลังเบลอ */
+(function () {
+  const pop = document.getElementById('menuPop');
+  const bd = document.createElement('div');
+  bd.id = 'menuBack';
+  document.body.appendChild(bd);
+  document.body.appendChild(pop);
+  const sync = () => bd.classList.toggle('on', pop.classList.contains('open'));
+  new MutationObserver(sync).observe(pop, { attributes: true, attributeFilter: ['class'] });
+  bd.addEventListener('click', () => pop.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('open'); });
 })();
 </script>
 </body>
